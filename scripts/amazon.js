@@ -1,7 +1,8 @@
-  import {cart} from '../data/cart.js';
+import { cart } from '../data/cart.js';
+import { matchingItem } from '../data/cart.js';
 
-  let productHTML = '';
-products.forEach((products) =>{
+let productHTML = '';
+products.forEach((products) => {
   productHTML += `
       <div class="product-container">
           <div class="product-image-container">
@@ -15,7 +16,7 @@ products.forEach((products) =>{
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${products.rating.stars *10}.png">
+              src="images/ratings/rating-${products.rating.stars * 10}.png">
             <div class="product-rating-count link-primary">
               ${products.rating.count}
             </div>
@@ -55,33 +56,22 @@ products.forEach((products) =>{
 });
 document.querySelector('.js-grid-products-container').innerHTML = productHTML;
 
-document.querySelectorAll('.js-add-to-cart').
-  forEach((button) =>{
-    button.addEventListener('click', () =>{
-      let productId = button.dataset.productId;
-
-      let matchingItem ;
-      cart.forEach((item) =>{
-        if(productId === item.productId){
-        matchingItem = item;
-        }
-      });
-    
-        if(matchingItem){
-          matchingItem.quantity++;
-        } else{
-          cart.push({
-            productId: productId,
-            quantity: 1
-        });
-        }
-          let cartQuantity = 0;
-          cart.forEach((item) =>{
-            cartQuantity += item.quantity;
-          });
+  function cartQunatity(){
+    let cartQuantity = 0;
+      cart.forEach((item) => {
+        cartQuantity += item.quantity;
 
     document.querySelector('.js-cart-quantity').
       innerHTML = cartQuantity;
       });
-      
-    });
+    }
+document.querySelectorAll('.js-add-to-cart').
+  forEach((button) => {
+    button.addEventListener('click', () => {
+      let productId = button.dataset.productId;
+      matchingItem(productId);
+      cartQunatity();
+    
+  });
+
+  });
