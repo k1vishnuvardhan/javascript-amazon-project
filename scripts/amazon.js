@@ -1,6 +1,9 @@
 import { cart } from '../data/cart.js';
 import { matchingItem } from '../data/cart.js';
+import { currencyFormat } from '../utils/utilities.js';
+import { products } from '../data/products.js';
 
+console.log("hello");
 let productHTML = '';
 products.forEach((products) => {
   productHTML += `
@@ -23,7 +26,7 @@ products.forEach((products) => {
           </div>
 
           <div class="product-price">
-            ${(products.priceCents / 100).toFixed(2)}
+            ${currencyFormat(products.priceCents)}
           </div>
 
           <div class="product-quantity-container">
@@ -55,22 +58,22 @@ products.forEach((products) => {
   `
 });
 document.querySelector('.js-grid-products-container').innerHTML = productHTML;
-
-  function cartQunatity(){
+  function cartQuantity(){
     let cartQuantity = 0;
       cart.forEach((item) => {
-        cartQuantity += item.quantity;
-
+      cartQuantity += item.quantity;
     document.querySelector('.js-cart-quantity').
       innerHTML = cartQuantity;
+      console.log(item.quantity);
       });
     }
+
 document.querySelectorAll('.js-add-to-cart').
   forEach((button) => {
     button.addEventListener('click', () => {
       let productId = button.dataset.productId;
       matchingItem(productId);
-      cartQunatity();
+      cartQuantity();
     
   });
 

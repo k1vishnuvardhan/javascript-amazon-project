@@ -1,17 +1,20 @@
-import{cart} from '../data/cart.js';
+import{cart, removeFromCart} from '../data/cart.js';
 import{products} from '../data/products.js';
+import { currencyFormat } from '../utils/utilities.js';
 
-let checkoutHTML = '';
+let orderSummaryHTML = '';
 cart.forEach((cartItem) =>{
-  let productId = cartItem.id;
+  let productId = cartItem.productId;
+
   let matchingproduct = null;
+
   products.forEach((product) =>{
     if(productId === product.id){
     matchingproduct = product;
   }
   })
 
-  checkoutHTML += `
+  orderSummaryHTML += `
   <div class="cart-item-container">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
@@ -26,7 +29,7 @@ cart.forEach((cartItem) =>{
                   ${matchingproduct.name}
                 </div>
                 <div class="product-price">
-                  $${(matchingproduct.priceCents / 100).toFixed(2)}
+                  $${currencyFormat(matchingproduct.priceCents)}
                 </div>
                 <div class="product-quantity">
                   <span>
@@ -35,7 +38,7 @@ cart.forEach((cartItem) =>{
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary">
+                  <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingproduct.id}">
                     Delete
                   </span>
                 </div>
@@ -48,7 +51,7 @@ cart.forEach((cartItem) =>{
                 <div class="delivery-option">
                   <input type="radio" checked
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${matchingproduct.id}">
                   <div>
                     <div class="delivery-option-date">
                       Tuesday, June 21
@@ -61,7 +64,7 @@ cart.forEach((cartItem) =>{
                 <div class="delivery-option">
                   <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${matchingproduct.id}">
                   <div>
                     <div class="delivery-option-date">
                       Wednesday, June 15
@@ -74,7 +77,7 @@ cart.forEach((cartItem) =>{
                 <div class="delivery-option">
                   <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${matchingproduct.id}">
                   <div>
                     <div class="delivery-option-date">
                       Monday, June 13
@@ -89,6 +92,13 @@ cart.forEach((cartItem) =>{
           </div>
   `;
 
-document.querySelector('.js-cart-summary').innerHTML = checkoutHTML;
+document.querySelector('.js-cart-summary').innerHTML = orderSummaryHTML;
 
+});
+document.querySelectorAll('.js-delete-link').
+forEach((link) =>{
+  link.addEventListener('click', (event) =>{
+    const productId = link.dataset.productId;
+    removeFromCart(productId);
+  });
 });
